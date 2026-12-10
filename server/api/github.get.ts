@@ -20,13 +20,19 @@ export default defineCachedEventHandler(async () => {
   try {
     const [user, repos, members] = await Promise.all([
       $fetch<GitHubUser>('https://api.github.com/users/ose-id', {
-        headers: githubToken ? { Authorization: `token ${githubToken}` } : undefined,
+        headers: githubToken
+          ? { Authorization: `token ${githubToken}` }
+          : undefined,
       }),
       $fetch<GitHubRepo[]>('https://api.github.com/orgs/ose-id/repos?per_page=100', {
-        headers: githubToken ? { Authorization: `token ${githubToken}` } : undefined,
+        headers: githubToken
+          ? { Authorization: `token ${githubToken}` }
+          : undefined,
       }).catch(() => []),
       $fetch<any[]>('https://api.github.com/orgs/ose-id/members?per_page=100', {
-        headers: githubToken ? { Authorization: `token ${githubToken}` } : undefined,
+        headers: githubToken
+          ? { Authorization: `token ${githubToken}` }
+          : undefined,
       }).catch(() => []),
     ]);
 
@@ -36,7 +42,9 @@ export default defineCachedEventHandler(async () => {
     // Fetch participation stats for all repos
     const participationPromises = repos?.map(repo =>
       $fetch<GitHubParticipation>(`https://api.github.com/repos/ose-id/${repo.name}/stats/participation`, {
-        headers: githubToken ? { Authorization: `token ${githubToken}` } : undefined,
+        headers: githubToken
+          ? { Authorization: `token ${githubToken}` }
+          : undefined,
       }).catch(() => null),
     ) || [];
 
@@ -57,7 +65,9 @@ export default defineCachedEventHandler(async () => {
     // Fetch contributors for all repos to get contribution counts
     const contributorPromises = repos?.map(repo =>
       $fetch<Array<{ login: string; contributions: number }>>(`https://api.github.com/repos/ose-id/${repo.name}/contributors?per_page=100`, {
-        headers: githubToken ? { Authorization: `token ${githubToken}` } : undefined,
+        headers: githubToken
+          ? { Authorization: `token ${githubToken}` }
+          : undefined,
       }).catch(() => []),
     ) || [];
 
@@ -77,7 +87,9 @@ export default defineCachedEventHandler(async () => {
       (members || []).map(async (member: any) => {
         try {
           const profile = await $fetch<{ name: string | null }>(`https://api.github.com/users/${member.login}`, {
-            headers: githubToken ? { Authorization: `token ${githubToken}` } : undefined,
+            headers: githubToken
+              ? { Authorization: `token ${githubToken}` }
+              : undefined,
           });
           return {
             login: member.login,

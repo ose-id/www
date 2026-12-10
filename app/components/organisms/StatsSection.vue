@@ -15,9 +15,21 @@ const animatedValues = reactive({
 });
 
 const stats = computed(() => [
-  { value: formatNumber(Math.round(animatedValues.followers)), label: 'Community Members', icon: Users },
-  { value: formatNumber(Math.round(animatedValues.stars)), label: 'GitHub Stars', icon: Star },
-  { value: formatNumber(Math.round(animatedValues.forks)), label: 'Forks', icon: GitFork },
+  {
+    value: formatNumber(Math.round(animatedValues.followers)),
+    label: 'Community Members',
+    icon: Users,
+  },
+  {
+    value: formatNumber(Math.round(animatedValues.stars)),
+    label: 'GitHub Stars',
+    icon: Star,
+  },
+  {
+    value: formatNumber(Math.round(animatedValues.forks)),
+    label: 'Forks',
+    icon: GitFork,
+  },
 ]);
 
 function formatNumber(num: number) {
@@ -31,7 +43,11 @@ function formatNumber(num: number) {
 const duration = 2000; // 2 seconds
 const frameDuration = 1000 / 60;
 const totalFrames = Math.round(duration / frameDuration);
-const easeOutExpo = (t: number) => t === 1 ? 1 : 1 - 2 ** (-10 * t);
+function easeOutExpo(t: number) {
+  return t === 1
+    ? 1
+    : 1 - 2 ** (-10 * t);
+}
 
 function animateValue(key: keyof typeof animatedValues, start: number, end: number) {
   let frame = 0;

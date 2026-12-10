@@ -2,7 +2,12 @@
 import { ArrowUpRight } from 'lucide-vue-next';
 
 const items = [
-  { text: 'Velocity', href: 'https://velocity.ose.web.id', target: '_blank', icon: true },
+  {
+    text: 'Velocity',
+    href: 'https://velocity.ose.web.id',
+    target: '_blank',
+    icon: true,
+  },
   { text: 'About', href: '/about' },
 ];
 </script>

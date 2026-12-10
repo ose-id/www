@@ -62,7 +62,9 @@ function setup() {
   const offY = props.offset?.y ?? 0;
   const BASE_SAT = props.transparent ? 1.5 : 1;
   const SAT = props.monochrome ? 0 : BASE_SAT;
-  const HUE_TRANS = props.hueTransition && props.monochrome ? 1 : 0;
+  const HUE_TRANS = props.hueTransition && props.monochrome
+    ? 1
+    : 0;
   const HUE_TRANS_SPEED = Math.max(0.01, props.hueTransitionSpeed || 0.1);
   const SCALE = Math.max(0.001, props.scale);
   const HUE = props.hueShift || 0;
@@ -242,7 +244,9 @@ function setup() {
       uHeight: { value: H },
       uBaseHalf: { value: BASE_HALF },
       uUseBaseWobble: { value: 1 },
-      uRot: { value: new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]) },
+      uRot: {
+        value: new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]),
+      },
       uGlow: { value: GLOW },
       uOffsetPx: { value: offsetPxBuf },
       uNoise: { value: NOISE },
@@ -254,7 +258,9 @@ function setup() {
       uCenterShift: { value: H * 0.25 },
       uInvBaseHalf: { value: 1 / BASE_HALF },
       uInvHeight: { value: 1 / H },
-      uMinAxis: { value: Math.min(BASE_HALF, H) },
+      uMinAxis: {
+        value: Math.min(BASE_HALF, H),
+      },
       uPxScale: {
         value: 1 / ((gl.drawingBufferHeight || 1) * 0.1 * SCALE),
       },
@@ -388,7 +394,9 @@ function setup() {
     if (props.animationType === 'hover') {
       const maxPitch = 0.6 * HOVSTR;
       const maxYaw = 0.6 * HOVSTR;
-      targetYaw = (pointer.inside ? -pointer.x : 0) * maxYaw;
+      targetYaw = (pointer.inside
+        ? -pointer.x
+        : 0) * maxYaw;
       targetPitch = (pointer.inside ? pointer.y : 0) * maxPitch;
       const prevYaw = yaw;
       const prevPitch = pitch;
