@@ -6,33 +6,32 @@ interface GitHubRepo {
   name: string;
   stargazers_count: number;
   forks_count: number;
+  description: string | null;
 }
 
 interface GitHubParticipation {
   all: number[];
 }
 
-// Cache for 5 minutes (300 seconds) to avoid hitting GitHub API rate limits
+// Cache for 1 minute (60 seconds) with stale-while-revalidate to avoid hitting GitHub API rate limits
 // and provide fast responses for page navigation
 export default defineCachedEventHandler(async () => {
   const config = useRuntimeConfig();
   const githubToken = config.githubToken;
+  const headers = githubToken
+    ? { Authorization: `token ${githubToken}` }
+    : undefined;
+
   try {
     const [user, repos, members] = await Promise.all([
       $fetch<GitHubUser>('https://api.github.com/users/ose-id', {
-        headers: githubToken
-          ? { Authorization: `token ${githubToken}` }
-          : undefined,
+        headers,
       }),
       $fetch<GitHubRepo[]>('https://api.github.com/orgs/ose-id/repos?per_page=100', {
-        headers: githubToken
-          ? { Authorization: `token ${githubToken}` }
-          : undefined,
+        headers,
       }).catch(() => []),
       $fetch<any[]>('https://api.github.com/orgs/ose-id/members?per_page=100', {
-        headers: githubToken
-          ? { Authorization: `token ${githubToken}` }
-          : undefined,
+        headers,
       }).catch(() => []),
     ]);
 
@@ -42,9 +41,7 @@ export default defineCachedEventHandler(async () => {
     // Fetch participation stats for all repos
     const participationPromises = repos?.map(repo =>
       $fetch<GitHubParticipation>(`https://api.github.com/repos/ose-id/${repo.name}/stats/participation`, {
-        headers: githubToken
-          ? { Authorization: `token ${githubToken}` }
-          : undefined,
+        headers,
       }).catch(() => null),
     ) || [];
 
@@ -65,9 +62,7 @@ export default defineCachedEventHandler(async () => {
     // Fetch contributors for all repos to get contribution counts
     const contributorPromises = repos?.map(repo =>
       $fetch<Array<{ login: string; contributions: number }>>(`https://api.github.com/repos/ose-id/${repo.name}/contributors?per_page=100`, {
-        headers: githubToken
-          ? { Authorization: `token ${githubToken}` }
-          : undefined,
+        headers,
       }).catch(() => []),
     ) || [];
 
@@ -87,9 +82,7 @@ export default defineCachedEventHandler(async () => {
       (members || []).map(async (member: any) => {
         try {
           const profile = await $fetch<{ name: string | null }>(`https://api.github.com/users/${member.login}`, {
-            headers: githubToken
-              ? { Authorization: `token ${githubToken}` }
-              : undefined,
+            headers,
           });
           return {
             login: member.login,
@@ -114,13 +107,21 @@ export default defineCachedEventHandler(async () => {
     // Sort members by contributions (descending)
     enrichedMembers.sort((a, b) => b.contributions - a.contributions);
 
+    const sanitizedRepos = (repos || []).map(repo => ({
+      name: repo.name,
+      stargazers_count: repo.stargazers_count,
+      forks_count: repo.forks_count,
+      description: repo.description,
+    }));
+
     return {
       followers: user.followers,
       stars,
       forks,
       activity: aggregatedActivity,
-      repos: repos || [],
+      repos: sanitizedRepos,
       members: enrichedMembers,
+      fetchedAt: Date.now(),
     };
   }
   catch (error) {
@@ -132,6 +133,7 @@ export default defineCachedEventHandler(async () => {
       activity: [],
       repos: [],
       members: [],
+      fetchedAt: 0,
     };
   }
 }, {

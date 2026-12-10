@@ -42,7 +42,7 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/': {
-      prerender: true,
+      swr: 60,
     },
   },
 

@@ -59,7 +59,7 @@ const contributors = computed(() => {
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
           <!-- Loading State -->
-          <template v-if="pending">
+          <template v-if="pending && !founder && !contributors.length">
             <div v-for="i in 3" :key="i" class="bg-neutral-900/50 border border-neutral-800 text-center p-8 rounded-xl animate-pulse">
               <div class="w-24 h-24 mx-auto bg-neutral-800 rounded-full mb-6" />
               <div class="h-6 w-32 mx-auto bg-neutral-800 rounded mb-2" />
@@ -102,7 +102,7 @@ const contributors = computed(() => {
           </template>
 
           <!-- Contributors -->
-          <Card v-for="member in contributors" :key="member.name" class="bg-neutral-900/50 border-neutral-800 text-center p-8 hover:bg-neutral-900 transition-colors">
+          <Card v-for="member in contributors" :key="member.username" class="bg-neutral-900/50 border-neutral-800 text-center p-8 hover:bg-neutral-900 transition-colors">
             <div class="w-24 h-24 mx-auto bg-neutral-800 rounded-full mb-6 overflow-hidden flex items-center justify-center">
               <img v-if="member.avatar" :src="member.avatar" :alt="member.name" class="w-full h-full object-cover">
               <span v-else class="text-3xl">👤</span>
