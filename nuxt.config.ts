@@ -13,7 +13,7 @@ export default defineNuxtConfig({
         { name: 'author', content: 'OSE' },
         { property: 'og:title', content: 'OSE - Open Source Community' },
         { property: 'og:url', content: 'https://www.ose.web.id' },
-        { property: 'og:description', content: 'A community of volunteers with a passion for creation—both individually and through open source projects' },
+        { property: 'og:description', content: 'A community of volunteers with a passion for creation - both individually and through open source projects' },
         { property: 'og:image', content: '/img/ose-og-image.jpg' },
         { property: 'og:type', content: 'website' },
         { name: 'twitter:card', content: 'summary_large_image' },

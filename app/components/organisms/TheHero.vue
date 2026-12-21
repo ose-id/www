@@ -32,7 +32,7 @@
 
       <!-- Subheading -->
       <p class="mx-auto mb-16 max-w-2xl text-lg text-neutral-400 sm:text-xl font-light">
-        A community of volunteers with a passion for creation—both individually and through open source projects.
+        A community of volunteers with a passion for creation - both individually and through open source projects.
       </p>
 
       <!-- Minimal Visual -->
