@@ -8,6 +8,24 @@ const items = [
     target: '_blank',
     icon: true,
   },
+  {
+    text: 'Lingua',
+    href: 'https://ose-id.github.io/lingua/',
+    target: '_blank',
+    icon: true,
+  },
+  {
+    text: 'Reel',
+    href: 'https://github.com/ose-id/reel',
+    target: '_blank',
+    icon: true,
+  },
+  {
+    text: 'Booth',
+    href: 'https://booth.ose.web.id',
+    target: '_blank',
+    icon: true,
+  },
   { text: 'About', href: '/about' },
 ];
 </script>

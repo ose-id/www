@@ -19,6 +19,13 @@ const socialLinks = [
   },
 ];
 
+const productLinks = [
+  { text: 'Velocity', href: 'https://velocity.ose.web.id' },
+  { text: 'Lingua', href: 'https://ose-id.github.io/lingua/' },
+  { text: 'Reel', href: 'https://github.com/ose-id/reel' },
+  { text: 'Booth', href: 'https://booth.ose.web.id' },
+];
+
 const companyLinks = [
   { text: 'About', href: '/about' },
   { text: 'Branding', href: 'branding' },
@@ -48,9 +55,14 @@ const legalLinks = [
             Product
           </h4>
           <ul class="space-y-4">
-            <li>
-              <a href="https://velocity.ose.web.id" target="_blank" class="text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1">
-                Velocity
+            <li v-for="link in productLinks" :key="link.text">
+              <a
+                :href="link.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1"
+              >
+                {{ link.text }}
                 <ArrowUpRight class="w-3 h-3 text-neutral-500" />
               </a>
             </li>
