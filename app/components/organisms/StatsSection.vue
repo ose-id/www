@@ -129,7 +129,7 @@ const fillPath = computed(() => {
 <template>
   <section ref="sectionRef" class="py-24 bg-neutral-950 border-t border-neutral-900">
     <div class="container mx-auto px-4">
-      <div class="mb-16 border-l-2 border-neutral-800 pl-6">
+      <div class="mb-16">
         <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4 text-neutral-100">
           Rapid adoption and
           <br>
