@@ -24,13 +24,6 @@
     </div>
 
     <div class="container relative mx-auto px-4 text-center z-10">
-      <!-- Badge -->
-      <div class="mb-8 flex justify-center">
-        <Badge variant="outline" class="rounded-full px-4 py-1.5 text-sm border-neutral-700 text-neutral-300 font-normal">
-          Community
-        </Badge>
-      </div>
-
       <!-- Heading -->
       <h1 class="mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
         We are
