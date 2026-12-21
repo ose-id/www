@@ -8,9 +8,6 @@ useHead({
   <div class="py-24 min-h-[60vh]">
     <section class="container mx-auto px-4 max-w-4xl">
       <div class="mb-12 text-center">
-        <Badge variant="outline" class="rounded-full px-4 py-1.5 text-sm border-neutral-700 text-neutral-300 font-normal mb-6">
-          Legal
-        </Badge>
         <h1 class="text-4xl font-bold tracking-tight sm:text-5xl text-neutral-50 mb-4">
           Terms of Service
         </h1>
