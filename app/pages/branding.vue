@@ -1,18 +1,18 @@
 <script setup lang="ts">
+import { Download } from 'lucide-vue-next';
+
 const logos = [
   {
     label: 'Dark Mode',
     src: '/img/logo.png',
     alt: 'OSE Logo (Dark Mode)',
     filename: 'ose-logo-dark.png',
-    buttonText: 'Download Dark Logo (PNG)',
   },
   {
     label: 'Light Mode',
     src: '/img/logo-light.png',
     alt: 'OSE Logo (Light Mode)',
     filename: 'ose-logo-light.png',
-    buttonText: 'Download Light Logo (PNG)',
   },
 ];
 
@@ -56,11 +56,13 @@ function downloadLogo(src: string, filename: string) {
 
           <Button
             variant="outline"
-            size="lg"
-            class="rounded-full px-8 border-neutral-700 hover:bg-neutral-800 hover:border-neutral-600 transition-colors"
+            size="icon"
+            class="rounded-full border-neutral-700 hover:bg-neutral-800 hover:border-neutral-600 transition-colors"
+            :aria-label="`Download ${logo.label} logo (PNG)`"
+            :title="`Download ${logo.label} logo (PNG)`"
             @click="downloadLogo(logo.src, logo.filename)"
           >
-            {{ logo.buttonText }}
+            <Download />
           </Button>
         </div>
       </div>
