@@ -49,7 +49,7 @@ const projects = computed(() => {
       label: 'LINGUA',
       tagline: 'Practice foreign languages by voice',
       description: 'Lingua is a personal desktop voice assistant for practicing foreign languages through natural conversation, featuring local wake word detection and real-time corrections via Gemini Live.',
-      href: 'https://ose-id.github.io/lingua/',
+      href: 'https://lingua.ose.web.id/',
       repoName: 'lingua',
       cta: 'Explore Lingua',
       image: '',

@@ -10,7 +10,7 @@ const items = [
   },
   {
     text: 'Lingua',
-    href: 'https://ose-id.github.io/lingua/',
+    href: 'https://lingua.ose.web.id/',
     target: '_blank',
     icon: true,
   },
