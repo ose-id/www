@@ -30,9 +30,6 @@ function downloadLogo(src: string, filename: string) {
   <div class="py-24 min-h-[60vh] flex flex-col items-center justify-center">
     <section class="container mx-auto px-4 text-center space-y-12">
       <div class="space-y-4">
-        <Badge variant="outline" class="rounded-full px-4 py-1.5 text-sm border-neutral-700 text-neutral-300 font-normal">
-          Assets
-        </Badge>
         <h1 class="text-4xl font-bold tracking-tight sm:text-5xl text-neutral-50">
           Brand Assets
         </h1>
