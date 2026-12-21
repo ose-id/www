@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, GitFork, Hammer, Package, Sparkles, Star } from 'lucide-vue-next';
+import { ArrowRight, Camera, Film, GitFork, Mic, Package, Star } from 'lucide-vue-next';
 
 // Custom Velocity Logo Component
 const VelocityLogo = defineComponent({
@@ -15,12 +15,12 @@ function getProjectIcon(id: string) {
   switch (id) {
     case 'velocity':
       return VelocityLogo;
-    case 'project-2':
-      return Sparkles;
-    case 'project-3':
-      return Package;
-    case 'project-4':
-      return Hammer;
+    case 'lingua':
+      return Mic;
+    case 'reel':
+      return Film;
+    case 'booth':
+      return Camera;
     default:
       return Package;
   }
@@ -44,36 +44,36 @@ const projects = computed(() => {
       image: '/img/placeholder-velocity.webp',
     },
     {
-      id: 'project-2',
-      title: 'WIP',
-      label: 'PROJECT 2',
-      tagline: 'WIP',
-      description: 'WIP',
-      href: '#',
-      repoName: '',
-      cta: 'Coming Soon',
+      id: 'lingua',
+      title: 'Lingua',
+      label: 'LINGUA',
+      tagline: 'Practice foreign languages by voice',
+      description: 'Lingua is a personal desktop voice assistant for practicing foreign languages through natural conversation, featuring local wake word detection and real-time corrections via Gemini Live.',
+      href: 'https://ose-id.github.io/lingua/',
+      repoName: 'lingua',
+      cta: 'Explore Lingua',
       image: '',
     },
     {
-      id: 'project-3',
-      title: 'WIP',
-      label: 'PROJECT 3',
-      tagline: 'WIP',
-      description: 'WIP',
-      href: '#',
-      repoName: '',
-      cta: 'Coming Soon',
+      id: 'reel',
+      title: 'Reel',
+      label: 'REEL',
+      tagline: 'Convert video and extract audio locally',
+      description: 'Reel is a Windows desktop app powered by FFmpeg to extract audio or convert videos—including camera and camcorder footage—to MP4 with automatic cleanup and zero overwrites.',
+      href: 'https://github.com/ose-id/reel',
+      repoName: 'reel',
+      cta: 'View on GitHub',
       image: '',
     },
     {
-      id: 'project-4',
-      title: 'WIP',
-      label: 'PROJECT 4',
-      tagline: 'WIP',
-      description: 'WIP',
-      href: '#',
-      repoName: '',
-      cta: 'Coming Soon',
+      id: 'booth',
+      title: 'Booth',
+      label: 'BOOTH',
+      tagline: 'Online photo booth for solo or duo sessions',
+      description: 'Booth is an end-to-end encrypted online photo booth with WebRTC video chat, shared real-time photo editing, and instant downloads—no accounts or database required.',
+      href: 'https://booth.ose.web.id',
+      repoName: 'booth',
+      cta: 'Open Booth',
       image: '',
     },
   ].map((p) => {
@@ -246,12 +246,7 @@ function scrollToProject(id: string) {
                   :alt="project.title"
                   class="w-full h-full object-cover"
                 />
-                <div
-                  v-else
-                  class="w-full h-full min-h-[300px] flex items-center justify-center text-neutral-600 bg-linear-to-br from-neutral-900 to-neutral-800"
-                >
-                  <span class="text-sm">Image Coming Soon</span>
-                </div>
+                <ProjectPreview v-else :id="project.id" />
               </div>
             </div>
           </article>
