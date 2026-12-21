@@ -3,15 +3,15 @@ import { Download } from 'lucide-vue-next';
 
 const logos = [
   {
-    label: 'Dark Mode',
+    label: 'Dark',
     src: '/img/logo.png',
-    alt: 'OSE Logo (Dark Mode)',
+    alt: 'OSE Logo (Dark)',
     filename: 'ose-logo-dark.png',
   },
   {
-    label: 'Light Mode',
+    label: 'Light',
     src: '/img/logo-light.png',
-    alt: 'OSE Logo (Light Mode)',
+    alt: 'OSE Logo (Light)',
     filename: 'ose-logo-light.png',
   },
 ];
