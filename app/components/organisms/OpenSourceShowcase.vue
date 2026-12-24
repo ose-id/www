@@ -1,24 +1,11 @@
 <script setup lang="ts">
-import { ArrowRight, Camera, Film, GitFork, Mic, Package, Star } from 'lucide-vue-next';
+import { ArrowRight, Camera, GitFork, Mic, Package, Star } from 'lucide-vue-next';
 
-// Custom Velocity Logo Component
-const VelocityLogo = defineComponent({
-  render: () => h('img', {
-    src: '/img/velocity-logo.svg',
-    alt: 'Velocity Logo',
-    // Classes will be inherited from parent usage
-  }),
-});
-
-// Helper to get icon component
+// Helper to get fallback icon component
 function getProjectIcon(id: string) {
   switch (id) {
-    case 'velocity':
-      return VelocityLogo;
     case 'lingua':
       return Mic;
-    case 'reel':
-      return Film;
     case 'booth':
       return Camera;
     default:
@@ -41,6 +28,7 @@ const projects = computed(() => {
       href: 'https://velocity.ose.web.id',
       repoName: 'velocity',
       cta: 'Explore Velocity',
+      logo: '/img/velocity-logo.svg',
       image: '/img/placeholder-velocity.webp',
     },
     {
@@ -52,18 +40,20 @@ const projects = computed(() => {
       href: 'https://lingua.ose.web.id/',
       repoName: 'lingua',
       cta: 'Explore Lingua',
+      logo: '',
       image: '',
     },
     {
       id: 'reel',
       title: 'Reel',
       label: 'REEL',
-      tagline: 'Convert video and extract audio locally',
-      description: 'Reel is a Windows desktop app powered by FFmpeg to extract audio or convert videos - including camera and camcorder footage - to MP4 with automatic cleanup and zero overwrites.',
-      href: 'https://github.com/ose-id/reel',
+      tagline: 'Turn camera footage into MP4 or audio',
+      description: 'Reel is a portable Windows app powered by FFmpeg to extract audio (MP3, M4A, WAV, FLAC) or convert videos - including camera footage - to MP4 locally, with batch queues, EN/ID UI, and zero overwrites.',
+      href: 'https://reel.ose.web.id',
       repoName: 'reel',
-      cta: 'View on GitHub',
-      image: '',
+      cta: 'Explore Reel',
+      logo: '/img/reel-logo.svg',
+      image: '/img/reel-preview.jpg',
     },
     {
       id: 'booth',
@@ -74,6 +64,7 @@ const projects = computed(() => {
       href: 'https://booth.ose.web.id',
       repoName: 'booth',
       cta: 'Open Booth',
+      logo: '',
       image: '',
     },
   ].map((p) => {
@@ -165,13 +156,20 @@ function scrollToProject(id: string) {
                 class="w-6 h-6 flex items-center justify-center rounded-md text-xs"
                 :class="[
                   activeProject === project.id
-                    ? (project.id === 'velocity' ? '' : 'bg-neutral-700 text-white')
-                    : (project.id === 'velocity' ? 'opacity-50' : 'bg-neutral-800 text-neutral-500'),
+                    ? (project.logo ? '' : 'bg-neutral-700 text-white')
+                    : (project.logo ? 'opacity-50' : 'bg-neutral-800 text-neutral-500'),
                 ]"
               >
+                <img
+                  v-if="project.logo"
+                  :src="project.logo"
+                  :alt="`${project.title} Logo`"
+                  class="w-5 h-5"
+                >
                 <component
                   :is="getProjectIcon(project.id)"
-                  :class="project.id === 'velocity' ? 'w-5 h-5' : 'w-3.5 h-3.5'"
+                  v-else
+                  class="w-3.5 h-3.5"
                 />
               </span>
               <span>{{ project.title }}</span>

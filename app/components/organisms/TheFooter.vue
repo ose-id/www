@@ -22,7 +22,7 @@ const socialLinks = [
 const productLinks = [
   { text: 'Velocity', href: 'https://velocity.ose.web.id' },
   { text: 'Lingua', href: 'https://lingua.ose.web.id/' },
-  { text: 'Reel', href: 'https://github.com/ose-id/reel' },
+  { text: 'Reel', href: 'https://reel.ose.web.id' },
   { text: 'Booth', href: 'https://booth.ose.web.id' },
 ];
 

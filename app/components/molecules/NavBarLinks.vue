@@ -16,7 +16,7 @@ const items = [
   },
   {
     text: 'Reel',
-    href: 'https://github.com/ose-id/reel',
+    href: 'https://reel.ose.web.id',
     target: '_blank',
     icon: true,
   },

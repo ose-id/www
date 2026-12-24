@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Reel</title>
+  <!-- Logo Reel: gulungan film (video) yang filmnya terurai menjadi gelombang suara (audio).
+       Sumber tunggal untuk ikon .exe (`bun run icon`), header aplikasi, dan README. -->
+  <rect width="512" height="512" rx="112" fill="#18181b" />
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#3f3f46" stroke-width="6" />
+  <g transform="translate(-8 12)">
+    <!-- Ekor film yang keluar dari gulungan -->
+    <path d="M222 336h112a12 12 0 0 1 0 24H222z" fill="#fafafa" />
+    <!-- Gulungan dengan lima lubang dan poros -->
+    <circle cx="222" cy="222" r="138" fill="#fafafa" />
+    <g fill="#18181b">
+      <circle cx="222" cy="141" r="35" />
+      <circle cx="299" cy="197" r="35" />
+      <circle cx="269.6" cy="287.5" r="35" />
+      <circle cx="174.4" cy="287.5" r="35" />
+      <circle cx="145" cy="197" r="35" />
+      <circle cx="222" cy="222" r="20" />
+    </g>
+    <!-- Gelombang suara -->
+    <g fill="#34d399">
+      <rect x="356" y="320" width="20" height="56" rx="10" />
+      <rect x="390" y="292" width="20" height="112" rx="10" />
+      <rect x="424" y="312" width="20" height="72" rx="10" />
+    </g>
+  </g>
+</svg>
